@@ -38,10 +38,8 @@ jobs:
 
       - name: Lint, unit tests, coverage, and debug APK
         run: >
-          ./gradlew --no-daemon --build-cache
-          ktlintCheck lintDebug
-          testDebugUnitTest createDebugUnitTestCoverageReport
-          assembleDebug
+          ./gradlew --no-daemon --build-cache ktlintCheck lintDebug testDebugUnitTest
+          createDebugUnitTestCoverageReport assembleDebug
 
       - name: Upload coverage reports
         if: always()
@@ -67,6 +65,6 @@ jobs:
         with:
           name: ${{ steps.get_apk_name.outputs.filename }}
           path: app/build/outputs/apk/debug/**/*.apk
-          retention-days: 4
+          retention-days: 2
           if-no-files-found: error
           compression-level: 9
